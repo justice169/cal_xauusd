@@ -18,20 +18,14 @@
   *{box-sizing:border-box;}
   body{
     margin:0;
-    background:
-      radial-gradient(circle at 20% 0%, #16202b 0%, var(--bg) 60%);
+    background:radial-gradient(circle at 20% 0%, #16202b 0%, var(--bg) 60%);
     color:var(--text);
     font-family:'Segoe UI', 'Sarabun', sans-serif;
     padding:24px;
   }
-  .wrap{max-width:640px;margin:0 auto;}
-  h1{
-    font-size:22px;
-    letter-spacing:0.5px;
-    margin:0 0 4px 0;
-    color:var(--gold-bright);
-  }
-  .sub{color:var(--sub);font-size:13px;margin-bottom:22px;}
+  .wrap{max-width:560px;margin:0 auto;}
+  h1{font-size:21px;margin:0 0 4px 0;color:var(--gold-bright);}
+  .sub{color:var(--sub);font-size:13px;margin-bottom:20px;}
   .card{
     background:var(--panel);
     border:1px solid var(--line);
@@ -40,85 +34,57 @@
     margin-bottom:16px;
   }
   .card h2{
-    font-size:13px;
-    text-transform:uppercase;
-    letter-spacing:1px;
-    color:var(--sub);
-    margin:0 0 14px 0;
-    font-weight:600;
+    font-size:12px;text-transform:uppercase;letter-spacing:1px;
+    color:var(--sub);margin:0 0 14px 0;font-weight:600;
   }
   .row{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap;}
   .field{flex:1;min-width:130px;}
   label{display:block;font-size:12px;color:var(--sub);margin-bottom:5px;}
-  input, select{
-    width:100%;
-    background:#0d141b;
-    border:1px solid var(--line);
-    color:var(--text);
-    padding:9px 10px;
-    border-radius:6px;
-    font-size:14px;
+  input{
+    width:100%;background:#0d141b;border:1px solid var(--line);
+    color:var(--text);padding:10px;border-radius:6px;font-size:15px;
   }
-  input:focus, select:focus{outline:1px solid var(--gold);}
-  .toggle-group{display:flex;gap:8px;margin-bottom:12px;}
+  input:focus{outline:1px solid var(--gold);}
+  .toggle-group{display:flex;gap:8px;}
   .toggle-btn{
-    flex:1;
-    text-align:center;
-    padding:9px;
-    border-radius:6px;
-    border:1px solid var(--line);
-    background:#0d141b;
-    color:var(--sub);
-    cursor:pointer;
-    font-size:13px;
-    transition:0.15s;
+    flex:1;text-align:center;padding:10px;border-radius:6px;
+    border:1px solid var(--line);background:#0d141b;color:var(--sub);
+    cursor:pointer;font-size:13px;transition:0.15s;
   }
-  .toggle-btn.active{
-    border-color:var(--gold);
-    color:var(--gold-bright);
-    background:#1a1508;
-  }
+  .toggle-btn.active{border-color:var(--gold);color:var(--gold-bright);background:#1a1508;}
   .result{
     background:linear-gradient(135deg,#151d13,#0d1410);
-    border:1px solid #2b3d28;
-    border-radius:10px;
-    padding:18px;
+    border:1px solid #2b3d28;border-radius:10px;padding:20px;
   }
-  .result h2{color:#7fdba0;}
+  .lot-big{
+    text-align:center;padding:14px 0 18px 0;
+  }
+  .lot-big .num{font-size:38px;font-weight:800;color:var(--gold-bright);}
+  .lot-big .label{font-size:12px;color:var(--sub);margin-top:4px;}
   .rline{
-    display:flex;
-    justify-content:space-between;
-    padding:8px 0;
-    border-bottom:1px solid rgba(255,255,255,0.05);
-    font-size:14px;
+    display:flex;justify-content:space-between;padding:9px 0;
+    border-bottom:1px solid rgba(255,255,255,0.06);font-size:14px;
   }
   .rline:last-child{border-bottom:none;}
-  .rline .val{font-weight:700;color:var(--gold-bright);}
+  .rline .val{font-weight:700;color:var(--text);}
+  .rline .val.green{color:#7fdba0;}
+  .rline .val.red{color:#e6a5a5;}
   .warn{
-    margin-top:14px;
-    padding:12px;
-    background:#1f1408;
-    border-left:3px solid var(--gold);
-    border-radius:4px;
-    font-size:12.5px;
-    color:#d8c48a;
-    line-height:1.5;
+    margin-top:14px;padding:12px;background:#1f1408;
+    border-left:3px solid var(--gold);border-radius:4px;
+    font-size:12.5px;color:#d8c48a;line-height:1.5;
   }
-  .danger{
-    border-left-color:var(--red);
-    background:#1f0d0d;
-    color:#e6a5a5;
-  }
-  .footer-note{font-size:11px;color:var(--sub);text-align:center;margin-top:10px;}
+  .warn.danger{border-left-color:var(--red);background:#1f0d0d;color:#e6a5a5;}
+  .footer-note{font-size:11px;color:var(--sub);text-align:center;margin-top:10px;line-height:1.5;}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>🥇 Gold Lot &amp; Risk Calculator</h1>
-  <div class="sub">คำนวณ Lot Size จาก Risk % • ใช้สำหรับ Cent หรือ Standard Account</div>
+  <h1>🥇 Gold Lot Calculator</h1>
+  <div class="sub">กรอก 4 ช่อง → ได้ lot size ทันที</div>
 
   <div class="card">
-    <h2>ประเภทบัญชี</h2>
+    <h2>1. ประเภทบัญชี</h2>
     <div class="toggle-group">
       <div class="toggle-btn active" id="btn-cent" onclick="setAccType('cent')">Cent Account</div>
       <div class="toggle-btn" id="btn-standard" onclick="setAccType('standard')">Standard Account</div>
@@ -126,57 +92,52 @@
   </div>
 
   <div class="card">
-    <h2>ข้อมูลทุน</h2>
+    <h2>2. ทุนของคุณ</h2>
     <div class="row">
       <div class="field">
         <label>ทุนปัจจุบัน (บาท)</label>
         <input type="number" id="balanceTHB" value="6000" oninput="calc()">
       </div>
       <div class="field">
-        <label>อัตราแลกเปลี่ยน (บาท/USD)</label>
-        <input type="number" id="fxRate" value="35" oninput="calc()">
-      </div>
-    </div>
-    <div class="row">
-      <div class="field">
         <label>Risk ต่อไม้ (%)</label>
         <input type="number" id="riskPct" value="1" step="0.1" oninput="calc()">
-      </div>
-      <div class="field">
-        <label>เป้ากำไร/วัน (บาท)</label>
-        <input type="number" id="dailyGoal" value="100" oninput="calc()">
       </div>
     </div>
   </div>
 
   <div class="card">
-    <h2>ระยะเทรด (จุดราคา)</h2>
+    <h2>3. จุดเข้า จากที่ดูกราฟ</h2>
     <div class="row">
       <div class="field">
-        <label>ระยะ SL (points)</label>
-        <input type="number" id="slPoints" value="10" oninput="calc()">
+        <label>ราคาเข้า (Entry)</label>
+        <input type="number" id="entryPrice" value="4087" step="0.01" oninput="calc()">
       </div>
       <div class="field">
-        <label>ระยะ TP (points)</label>
-        <input type="number" id="tpPoints" value="10" oninput="calc()">
+        <label>ราคา SL</label>
+        <input type="number" id="slPrice" value="4097" step="0.01" oninput="calc()">
+      </div>
+      <div class="field">
+        <label>ราคา TP</label>
+        <input type="number" id="tpPrice" value="4067" step="0.01" oninput="calc()">
       </div>
     </div>
-    <div class="footer-note">1 point = ทศนิยมตัวสุดท้ายที่ราคาขยับ เช่น 4087.00 → 4088.00 = 100 points หรือดูจาก broker ว่า 1 pip = กี่ point</div>
   </div>
 
   <div class="result">
-    <h2>📊 ผลการคำนวณ</h2>
-    <div class="rline"><span>Risk ที่ยอมรับต่อไม้</span><span class="val" id="r-risk-thb">-</span></div>
-    <div class="rline"><span>Lot Size ที่แนะนำ</span><span class="val" id="r-lot">-</span></div>
-    <div class="rline"><span>กำไรถ้าชนะ (TP)</span><span class="val" id="r-tp-thb">-</span></div>
-    <div class="rline"><span>ขาดทุนถ้าโดน SL</span><span class="val" id="r-sl-thb">-</span></div>
+    <div class="lot-big">
+      <div class="num" id="r-lot">-</div>
+      <div class="label">LOT SIZE ที่ควรใช้</div>
+    </div>
+    <div class="rline"><span>Risk ที่ยอมเสีย</span><span class="val red" id="r-risk-thb">-</span></div>
+    <div class="rline"><span>กำไรถ้าถึง TP</span><span class="val green" id="r-tp-thb">-</span></div>
     <div class="rline"><span>R:R Ratio</span><span class="val" id="r-rr">-</span></div>
-    <div class="rline"><span>ต้องชนะกี่ไม้ถึงเป้า/วัน</span><span class="val" id="r-trades">-</span></div>
-
     <div id="warnBox" class="warn"></div>
   </div>
 
-  <div class="footer-note">เครื่องมือนี้ช่วยคำนวณเบื้องต้น ควรเช็คค่า pip value จริงจาก broker ก่อนเข้าออเดอร์เสมอ</div>
+  <div class="footer-note">
+    วิธีใช้: ดูกราฟ หา entry / SL (เหนือ-ใต้ swing) / TP (แนวรับ-ต้านถัดไป) แล้วกรอกราคาจริงจากกราฟ 3 ช่องด้านบน — เว็บจะคำนวณ lot ให้เอง ไม่ต้องคิดเอง<br>
+    ควรเช็คตัวเลขกับหน้า order จริงในแพลตฟอร์มก่อนกดยืนยันเสมอ
+  </div>
 </div>
 
 <script>
@@ -191,71 +152,66 @@ function setAccType(type){
 
 function calc(){
   const balanceTHB = parseFloat(document.getElementById('balanceTHB').value) || 0;
-  const fxRate = parseFloat(document.getElementById('fxRate').value) || 35;
   const riskPct = parseFloat(document.getElementById('riskPct').value) || 1;
-  const dailyGoal = parseFloat(document.getElementById('dailyGoal').value) || 0;
-  const slPoints = parseFloat(document.getElementById('slPoints').value) || 1;
-  const tpPoints = parseFloat(document.getElementById('tpPoints').value) || 1;
+  const entry = parseFloat(document.getElementById('entryPrice').value);
+  const sl = parseFloat(document.getElementById('slPrice').value);
+  const tp = parseFloat(document.getElementById('tpPrice').value);
 
-  const balanceUSD = balanceTHB / fxRate;
-  const riskUSD = balanceUSD * (riskPct/100);
-  const riskTHB = riskUSD * fxRate;
-
-  // 1 standard lot XAUUSD: $1 price move = $100 P/L (100 oz)
-  // so value per point (0.01 price move ~ treat "point" as user-defined unit) => $1 per point per 1.0 lot
-  // For cent account: value scaled down by 100 (since balance is in cents internally, but user already gave THB balance real terms)
-  // We'll treat: pip value per 1.0 lot = $1 per point for standard; for cent account the lot number entered by user is 100x smaller in real terms,
-  // meaning to get equivalent $ risk, required lot (in cent-lot units) = required lot(standard) * 100
-
-  let valuePerPointPerLot = 1; // USD per point per 1.0 standard lot
-  let lot = riskUSD / (slPoints * valuePerPointPerLot);
-
-  let lotDisplay, lotUnitNote;
-  if(accType === 'cent'){
-    lot = lot * 100; // cent account lot numbers are typically 100x standard for same $ exposure
-    lotUnitNote = "lot (cent account)";
-  } else {
-    lotUnitNote = "lot (standard)";
+  if(isNaN(entry) || isNaN(sl) || isNaN(tp)){
+    document.getElementById('r-lot').textContent = '-';
+    return;
   }
 
-  // round to broker minimum step 0.01
+  const fxRate = 35; // fixed assumption, baht per USD
+  const balanceUSD = balanceTHB / fxRate;
+  const riskUSD = balanceUSD * (riskPct/100);
+
+  const slDistance = Math.abs(entry - sl); // in price units (e.g. 4087 -> 4097 = 10)
+  const tpDistance = Math.abs(tp - entry);
+
+  // XAUUSD: 1.0 standard lot, $1 price move = $100 P/L (100oz)
+  let valuePerUnitPerLot = 100; // USD per $1 price move per 1.0 standard lot
+
+  let lot = riskUSD / (slDistance * valuePerUnitPerLot);
+
+  if(accType === 'cent'){
+    lot = lot * 100;
+  }
+
   let lotRounded = Math.max(0.01, Math.round(lot*100)/100);
 
-  // recompute actual risk/reward based on rounded lot
-  let actualValuePerPoint = accType === 'cent' ? (valuePerPointPerLot/100) : valuePerPointPerLot;
-  let actualRiskUSD = lotRounded * actualValuePerPoint * slPoints;
-  let actualTpUSD = lotRounded * actualValuePerPoint * tpPoints;
+  let actualValuePerUnit = accType === 'cent' ? (valuePerUnitPerLot/100) : valuePerUnitPerLot;
+  let actualRiskUSD = lotRounded * actualValuePerUnit * slDistance;
+  let actualTpUSD = lotRounded * actualValuePerUnit * tpDistance;
   let actualRiskTHB = actualRiskUSD * fxRate;
   let actualTpTHB = actualTpUSD * fxRate;
 
-  const rr = (tpPoints / slPoints).toFixed(2);
-  const tradesNeeded = actualTpTHB > 0 ? Math.ceil(dailyGoal / actualTpTHB) : 0;
+  const rr = slDistance > 0 ? (tpDistance / slDistance) : 0;
 
-  document.getElementById('r-risk-thb').textContent = riskTHB.toFixed(0) + ' บาท (' + riskPct + '%)';
-  document.getElementById('r-lot').textContent = lotRounded.toFixed(2) + ' ' + lotUnitNote;
+  document.getElementById('r-lot').textContent = lotRounded.toFixed(2);
+  document.getElementById('r-risk-thb').textContent = '-' + actualRiskTHB.toFixed(1) + ' บาท';
   document.getElementById('r-tp-thb').textContent = '+' + actualTpTHB.toFixed(1) + ' บาท';
-  document.getElementById('r-sl-thb').textContent = '-' + actualRiskTHB.toFixed(1) + ' บาท';
-  document.getElementById('r-rr').textContent = '1 : ' + rr;
-  document.getElementById('r-trades').textContent = tradesNeeded + ' ไม้ (ถ้าชนะรวด)';
+  document.getElementById('r-rr').textContent = '1 : ' + rr.toFixed(2);
 
   const warnBox = document.getElementById('warnBox');
   let warnings = [];
   let dangerLevel = false;
 
-  const riskOfBalance = (actualRiskTHB / balanceTHB) * 100;
+  const riskOfBalance = balanceTHB > 0 ? (actualRiskTHB / balanceTHB) * 100 : 0;
   if(riskOfBalance > 3){
-    warnings.push('⚠️ Lot นี้เสี่ยง ' + riskOfBalance.toFixed(1) + '% ของทุนต่อไม้ — สูงเกินเกณฑ์ปลอดภัย (1-1.5%) ควรลด lot หรือเพิ่มระยะ SL ให้กว้างขึ้นแทน');
+    warnings.push('⚠️ ไม้นี้เสี่ยง ' + riskOfBalance.toFixed(1) + '% ของทุน — สูงเกินไป ลด lot หรือขยับ SL ให้แคบลง (ถ้ากราฟเอื้อ)');
     dangerLevel = true;
   } else {
-    warnings.push('✅ Risk ต่อไม้อยู่ในเกณฑ์ปลอดภัย (' + riskOfBalance.toFixed(2) + '% ของทุน)');
+    warnings.push('✅ Risk อยู่ในเกณฑ์ปลอดภัย (' + riskOfBalance.toFixed(2) + '% ของทุน)');
   }
 
-  if(parseFloat(rr) < 1){
-    warnings.push('⚠️ R:R ต่ำกว่า 1:1 — TP ควรไกลกว่า SL อย่างน้อยเท่าตัว เพื่อให้ระบบยั่งยืนแม้ win rate ไม่ถึง 60%');
-  }
-
-  if(tradesNeeded > 5){
-    warnings.push('⚠️ ต้องชนะเกิน 5 ไม้ถึงจะได้เป้า — เสี่ยง overtrade ถ้าฝืนยิงให้ครบ ควรเพิ่มระยะ TP แทนเพิ่มจำนวนไม้');
+  if(rr < 1){
+    warnings.push('⚠️ R:R ต่ำกว่า 1:1 (เสี่ยงมากกว่าที่จะได้) — ลองหา TP ที่ไกลกว่านี้จากกราฟ ก่อนเข้าไม้');
+    dangerLevel = true;
+  } else if(rr < 1.5){
+    warnings.push('R:R อยู่ที่ ' + rr.toFixed(2) + ' — ใช้ได้ แต่ถ้าหา TP ไกลกว่านี้ได้จะยั่งยืนกว่า');
+  } else {
+    warnings.push('✅ R:R ดี (' + rr.toFixed(2) + ') คุ้มเทรด');
   }
 
   warnBox.innerHTML = warnings.join('<br><br>');
